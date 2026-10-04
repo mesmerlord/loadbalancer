@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lb-config",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "kv_namespaces": [{ "binding": "LB_KV", "id": "43a9eaec9292419a85106af4e7579ab3" }],
+  "vars": { "BACKEND_AUTH_HEADER": "X-Custom-Auth" }
+  // Secrets (wrangler secret put): LB_TOKEN, ADMIN_TOKEN, BACKEND_AUTH_VALUE, ADMIN_PASSWORD, SESSION_SECRET
+}

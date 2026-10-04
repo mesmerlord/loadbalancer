@@ -1,0 +1,8 @@
+{
+  "note": "seed: same routing as the old env-based traefik.yml",
+  "routes": [
+    { "name": "mtlwuxia", "hostRegexp": "^.*mtlwuxia.*$", "backends": ["https://152.53.39.233"], "insecureSkipVerify": true },
+    { "name": "aieasypic", "hostRegexp": "^.*aieasy.*$", "backends": ["http://152.53.18.246"] },
+    { "name": "wuxia", "hostRegexp": "^.*(wuxia|novel).*$", "backends": ["http://37.120.167.13"] }
+  ]
+}

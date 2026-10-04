@@ -1,0 +1,31 @@
+name: lb
+
+services:
+  fetcher:
+    build: ./fetcher
+    image: lb-fetcher
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./dynamic:/dynamic
+    healthcheck:
+      test: ["CMD", "test", "-s", "/dynamic/routes.yml"]
+      interval: 5s
+      retries: 60
+
+  traefik:
+    image: traefik:v3.7.13
+    restart: unless-stopped
+    # Only starts once a config exists, so a fresh box never serves with no routes.
+    depends_on:
+      fetcher:
+        condition: service_healthy
+    ports:
+      - "80:80"
+    volumes:
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./dynamic:/etc/traefik/dynamic:ro
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 10s
+      retries: 3
