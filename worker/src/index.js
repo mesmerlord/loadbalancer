@@ -385,8 +385,7 @@ function render(doc, env) {
         csrf: { headers: { hostsProxyHeaders: ["X-CSRFToken"] } },
         "backend-auth": { headers: { customRequestHeaders: { [env.BACKEND_AUTH_HEADER]: env.BACKEND_AUTH_VALUE } } },
       },
-      // Disable HTTP/2 to origin so all traffic isn't head-of-line blocked on a single TCP connection over long RTT.
-      serversTransports: { skipverify: { insecureSkipVerify: true, disableHTTP2: true } },
+      serversTransports: { skipverify: { insecureSkipVerify: true } },
     },
   };
 }
