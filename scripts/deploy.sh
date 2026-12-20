@@ -31,6 +31,14 @@ CONFIG_TOKEN=$LB_TOKEN
 INTERVAL=180
 EOF
 
+echo "==> $ip: apply host sysctl and BBR"
+ssh "$remote" "
+  echo tcp_bbr > /etc/modules-load.d/bbr.conf
+  modprobe tcp_bbr
+  install -m 644 $dir/sysctl.conf /etc/sysctl.d/99-lb-tuning.conf
+  sysctl -p /etc/sysctl.d/99-lb-tuning.conf
+"
+
 echo "==> $ip: build, pull, fetch initial config"
 ssh "$remote" "cd $dir && docker compose build -q fetcher && docker compose pull -q traefik && docker compose run --rm fetcher --once"
 

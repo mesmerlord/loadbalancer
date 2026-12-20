@@ -11,8 +11,10 @@ entryPoints:
     address: ":80"
     transport:
       respondingTimeouts:
-        # Traefik v3 defaults this to 60s; 0 keeps the v2 behaviour so slow uploads aren't cut off.
+        # Traefik v3 defaults readTimeout to 60s; 0 keeps the v2 behaviour so slow uploads aren't cut off.
         readTimeout: 0
+        # Default 180s holds thousands of idle Cloudflare sockets in memory (~65 KB each); 60s cuts idle RAM/conntrack.
+        idleTimeout: 60s
   ping:
     address: "127.0.0.1:8082"
 

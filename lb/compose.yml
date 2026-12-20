@@ -20,8 +20,9 @@ services:
     depends_on:
       fetcher:
         condition: service_healthy
-    ports:
-      - "80:80"
+    # Host networking skips Docker bridge/veth/NAT/docker-proxy overhead on every packet.
+    # TCP and conntrack tuning (including tcp_slow_start_after_idle=0) lives in /etc/sysctl.d/99-lb-tuning.conf.
+    network_mode: host
     volumes:
       - ./traefik.yml:/etc/traefik/traefik.yml:ro
       - ./dynamic:/etc/traefik/dynamic:ro

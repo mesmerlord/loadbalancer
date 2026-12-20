@@ -365,7 +365,7 @@ function render(doc, env) {
     routers[r.name] = {
       rule: r.hosts ? r.hosts.map((h) => `Host(\`${h}\`)`).join(" || ") : `HostRegexp(\`${r.hostRegexp}\`)`,
       entryPoints: ["web"],
-      middlewares: ["csrf", "compress", "backend-auth"],
+      middlewares: ["csrf", "backend-auth"],
       service: r.name,
       priority,
     };
@@ -383,10 +383,10 @@ function render(doc, env) {
       services,
       middlewares: {
         csrf: { headers: { hostsProxyHeaders: ["X-CSRFToken"] } },
-        compress: { compress: { excludedContentTypes: ["text/event-stream"] } },
         "backend-auth": { headers: { customRequestHeaders: { [env.BACKEND_AUTH_HEADER]: env.BACKEND_AUTH_VALUE } } },
       },
-      serversTransports: { skipverify: { insecureSkipVerify: true } },
+      // Disable HTTP/2 to origin so all traffic isn't head-of-line blocked on a single TCP connection over long RTT.
+      serversTransports: { skipverify: { insecureSkipVerify: true, disableHTTP2: true } },
     },
   };
 }
